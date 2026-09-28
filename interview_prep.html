@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealBridge AI — Interview Prep Guide</title>
+  <meta name="description" content="Comprehensive interview preparation guide for the HealBridge AI disease prediction project — ML pipeline, Flask backend, feature engineering, and model selection explained." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0a0f1e;
+      --bg-secondary: #0d1529;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2340;
+      --accent-teal: #00d4b4;
+      --accent-blue: #3b82f6;
+      --accent-purple: #8b5cf6;
+      --accent-pink: #ec4899;
+      --accent-amber: #f59e0b;
+      --accent-green: #10b981;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border: #1e2d4a;
+      --border-glow: rgba(0, 212, 180, 0.3);
+      --code-bg: #0d1117;
+      --gradient-hero: linear-gradient(135deg, #00d4b4 0%, #3b82f6 50%, #8b5cf6 100%);
+      --shadow-card: 0 4px 24px rgba(0,0,0,0.5);
+      --shadow-glow: 0 0 30px rgba(0, 212, 180, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-teal); border-radius: 3px; }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      padding: 80px 24px 60px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,212,180,0.12) 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 40% at 80% 100%, rgba(139,92,246,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,212,180,0.1);
+      border: 1px solid rgba(0,212,180,0.3);
+      border-radius: 99px;
+      padding: 6px 18px;
+      font-size: 13px;
+      color: var(--accent-teal);
+      margin-bottom: 28px;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      background: var(--gradient-hero);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      background: var(--gradient-hero);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* ── Nav ── */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,15,30,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar { display: none; }
+    .nav-link {
+      white-space: nowrap;
+      padding: 14px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-link:hover { color: var(--accent-teal); border-bottom-color: var(--accent-teal); }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── Section ── */
+    .section {
+      margin-top: 72px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .section-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .section-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .card:hover { border-color: rgba(0,212,180,0.3); box-shadow: var(--shadow-glow); transform: translateY(-2px); }
+    .card:hover::before { opacity: 1; background: var(--gradient-hero); }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    /* ── Q&A ── */
+    .qa-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .qa-item:hover { border-color: rgba(0,212,180,0.25); }
+    .qa-question {
+      padding: 20px 28px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-weight: 600;
+      font-size: 0.97rem;
+      user-select: none;
+      transition: background 0.2s;
+    }
+    .qa-question:hover { background: rgba(0,212,180,0.05); }
+    .qa-question.open { color: var(--accent-teal); }
+    .q-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent-teal);
+      background: rgba(0,212,180,0.1);
+      border-radius: 6px;
+      padding: 3px 8px;
+      flex-shrink: 0;
+    }
+    .chevron {
+      margin-left: auto;
+      transition: transform 0.3s;
+      color: var(--text-muted);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .chevron.open { transform: rotate(180deg); color: var(--accent-teal); }
+    .qa-answer {
+      display: none;
+      padding: 0 28px 24px 28px;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      border-top: 1px solid var(--border);
+      animation: fadeDown 0.2s ease;
+    }
+    .qa-answer.show { display: block; }
+    .qa-answer p { margin-top: 16px; }
+    .qa-answer ul { margin-top: 12px; padding-left: 20px; }
+    .qa-answer li { margin-bottom: 8px; }
+    .qa-answer strong { color: var(--text-primary); }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Code blocks ── */
+    .code-block {
+      background: var(--code-bg);
+      border: 1px solid #1e2d4a;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 16px 0;
+      overflow-x: auto;
+      position: relative;
+    }
+    .code-block pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: #e2e8f0;
+      white-space: pre;
+    }
+    .code-label {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-size: 0.68rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.05);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .kw { color: #c792ea; }
+    .fn { color: #82aaff; }
+    .str { color: #c3e88d; }
+    .cm { color: #546e7a; font-style: italic; }
+    .num { color: #f78c6c; }
+    .cls { color: #ffcb6b; }
+    .dec { color: #00d4b4; }
+
+    /* ── Tags ── */
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .tag-teal { background: rgba(0,212,180,0.12); color: var(--accent-teal); border: 1px solid rgba(0,212,180,0.3); }
+    .tag-blue { background: rgba(59,130,246,0.12); color: var(--accent-blue); border: 1px solid rgba(59,130,246,0.3); }
+    .tag-purple { background: rgba(139,92,246,0.12); color: var(--accent-purple); border: 1px solid rgba(139,92,246,0.3); }
+    .tag-amber { background: rgba(245,158,11,0.12); color: var(--accent-amber); border: 1px solid rgba(245,158,11,0.3); }
+    .tag-green { background: rgba(16,185,129,0.12); color: var(--accent-green); border: 1px solid rgba(16,185,129,0.3); }
+    .tag-pink { background: rgba(236,72,153,0.12); color: var(--accent-pink); border: 1px solid rgba(236,72,153,0.3); }
+
+    /* ── Architecture diagram ── */
+    .arch-flow {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 28px 0;
+    }
+    .arch-node {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 22px;
+      text-align: center;
+      min-width: 120px;
+      transition: all 0.25s;
+    }
+    .arch-node:hover { border-color: var(--accent-teal); box-shadow: var(--shadow-glow); }
+    .arch-node-icon { font-size: 22px; margin-bottom: 6px; }
+    .arch-node-label { font-size: 0.78rem; font-weight: 600; color: var(--text-primary); }
+    .arch-node-sub { font-size: 0.68rem; color: var(--text-muted); margin-top: 2px; }
+    .arch-arrow {
+      font-size: 22px;
+      color: var(--accent-teal);
+      margin: 0 4px;
+      opacity: 0.7;
+    }
+
+    /* ── Model comparison table ── */
+    .model-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .model-table th {
+      background: rgba(0,212,180,0.08);
+      color: var(--accent-teal);
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+    }
+    .model-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(30,45,74,0.5);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+    .model-table tr:hover td { background: rgba(0,212,180,0.03); color: var(--text-primary); }
+    .model-table tr:last-child td { border-bottom: none; }
+    .best-row td { background: rgba(0,212,180,0.05) !important; }
+    .best-row td:first-child { border-left: 2px solid var(--accent-teal); }
+
+    /* ── Highlight box ── */
+    .highlight-box {
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 20px 0;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .hl-tip { background: rgba(0,212,180,0.06); border: 1px solid rgba(0,212,180,0.2); }
+    .hl-warn { background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.2); }
+    .hl-info { background: rgba(59,130,246,0.06); border: 1px solid rgba(59,130,246,0.2); }
+    .hl-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+    .hl-content { font-size: 0.9rem; color: var(--text-secondary); }
+    .hl-content strong { color: var(--text-primary); display: block; margin-bottom: 4px; }
+
+    /* ── Progress bars ── */
+    .skill-row { margin-bottom: 14px; }
+    .skill-top { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 6px; }
+    .skill-label { color: var(--text-secondary); font-weight: 500; }
+    .skill-pct { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; }
+    .skill-bar { height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
+    .skill-fill { height: 100%; border-radius: 3px; transition: width 1s ease; }
+
+    /* ── Checklist ── */
+    .checklist { list-style: none; }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(30,45,74,0.4);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .check-icon { color: var(--accent-teal); flex-shrink: 0; margin-top: 2px; }
+
+    /* ── Two-col ── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } .arch-flow { flex-direction: column; } }
+
+    /* ── Print button ── */
+    .print-btn {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      background: var(--gradient-hero);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 26px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 8px 32px rgba(0,212,180,0.35);
+      transition: all 0.2s;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .print-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,212,180,0.5); }
+
+    /* ── Divider ── */
+    .divider { height: 1px; background: var(--border); margin: 48px 0; }
+
+    /* ── Inline code ── */
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(0,212,180,0.08);
+      color: var(--accent-teal);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.82em;
+    }
+
+    @media print {
+      /* Reset dark theme to clean white */
+      :root {
+        --bg-primary: #ffffff;
+        --bg-secondary: #f8fafc;
+        --bg-card: #f8fafc;
+        --bg-card-hover: #f1f5f9;
+        --accent-teal: #0891b2;
+        --accent-blue: #1d4ed8;
+        --accent-purple: #6d28d9;
+        --accent-pink: #be185d;
+        --accent-amber: #b45309;
+        --accent-green: #047857;
+        --text-primary: #0f172a;
+        --text-secondary: #334155;
+        --text-muted: #64748b;
+        --border: #cbd5e1;
+        --code-bg: #f1f5f9;
+        --shadow-card: none;
+        --shadow-glow: none;
+      }
+
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+      body { background: #fff !important; color: #0f172a !important; font-size: 11pt; }
+
+      .print-btn, .nav-bar { display: none !important; }
+
+      /* Hero */
+      .hero { background: #fff !important; padding: 24pt 0 16pt; }
+      .hero::before { display: none; }
+      .hero h1 { font-size: 24pt !important; -webkit-text-fill-color: #0f172a !important; color: #0f172a !important; background: none !important; }
+      .hero p { color: #334155 !important; }
+      .hero-badge { color: #0891b2 !important; border-color: #0891b2 !important; background: #e0f7fa !important; }
+      .stat-num { -webkit-text-fill-color: #0891b2 !important; color: #0891b2 !important; background: none !important; }
+      .stat-label { color: #64748b !important; }
+
+      /* Cards */
+      .card {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+        box-shadow: none !important;
+        margin-bottom: 12pt;
+        page-break-inside: avoid;
+      }
+      .card::before { display: none !important; }
+      .card-grid { grid-template-columns: 1fr 1fr; gap: 10pt; }
+      .two-col { grid-template-columns: 1fr 1fr; gap: 10pt; }
+
+      /* Section headers */
+      .section { margin-top: 24pt; }
+      .section-title { color: #0f172a !important; font-size: 14pt; }
+      .section-subtitle { color: #64748b !important; }
+      .section-icon { background: #e0f7fa !important; }
+
+      /* Q&A — always show all answers */
+      .qa-item { border: 1px solid #cbd5e1 !important; break-inside: avoid; page-break-inside: avoid; margin-bottom: 10pt; }
+      .qa-question { color: #0f172a !important; background: #f1f5f9 !important; }
+      .qa-question.open { color: #0891b2 !important; }
+      .qa-answer { display: block !important; color: #334155 !important; border-top: 1px solid #cbd5e1 !important; }
+      .qa-answer strong { color: #0f172a !important; }
+      .q-num { background: #e0f7fa !important; color: #0891b2 !important; }
+      .chevron { display: none !important; }
+
+      /* Code blocks */
+      .code-block {
+        background: #f1f5f9 !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      .code-block pre { color: #0f172a !important; font-size: 8pt; }
+      .code-label { background: #e2e8f0 !important; color: #64748b !important; }
+      .kw { color: #6d28d9 !important; }
+      .fn { color: #1d4ed8 !important; }
+      .str { color: #047857 !important; }
+      .cm { color: #64748b !important; }
+      .num { color: #b45309 !important; }
+      .cls { color: #b45309 !important; }
+      .dec { color: #0891b2 !important; }
+
+      /* Tags */
+      .tag { border-width: 1px !important; }
+      .tag-teal { background: #e0f7fa !important; color: #0891b2 !important; }
+      .tag-blue { background: #dbeafe !important; color: #1d4ed8 !important; }
+      .tag-purple { background: #ede9fe !important; color: #6d28d9 !important; }
+      .tag-amber { background: #fef3c7 !important; color: #b45309 !important; }
+      .tag-green { background: #d1fae5 !important; color: #047857 !important; }
+      .tag-pink { background: #fce7f3 !important; color: #be185d !important; }
+
+      /* Architecture */
+      .arch-node { background: #f8fafc !important; border: 1px solid #cbd5e1 !important; }
+      .arch-node-label { color: #0f172a !important; }
+      .arch-node-sub { color: #64748b !important; }
+      .arch-arrow { color: #0891b2 !important; }
+
+      /* Table */
+      .model-table th { background: #e0f7fa !important; color: #0891b2 !important; }
+      .model-table td { color: #334155 !important; }
+      .best-row td { background: #e0f7fa !important; }
+
+      /* Highlight boxes */
+      .hl-tip { background: #e0f7fa !important; border-color: #0891b2 !important; }
+      .hl-warn { background: #fef3c7 !important; border-color: #b45309 !important; }
+      .hl-info { background: #dbeafe !important; border-color: #1d4ed8 !important; }
+      .hl-content { color: #334155 !important; }
+      .hl-content strong { color: #0f172a !important; }
+
+      /* Checklists */
+      .check-icon { color: #0891b2 !important; }
+      .checklist li { color: #334155 !important; border-bottom-color: #e2e8f0 !important; }
+
+      /* Skill bars */
+      .skill-label { color: #334155 !important; }
+      .skill-pct { color: #64748b !important; }
+      .skill-bar { background: #e2e8f0 !important; }
+
+      /* Weakness cards */
+      .card [style*="rgba(245,158,11"] {
+        background: #fef3c7 !important;
+        border-color: #b45309 !important;
+      }
+
+      /* Divider */
+      .divider { background: #cbd5e1 !important; }
+
+      /* Inline code */
+      code { background: #e0f7fa !important; color: #0891b2 !important; }
+
+      /* Page breaks */
+      .section { page-break-before: auto; }
+      #overview, #architecture { page-break-before: avoid; }
+
+      /* Scrollbar hidden on print */
+      ::-webkit-scrollbar { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Hero ─────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-badge">👥 Group Project · Your Role: ML &amp; Backend</div>
+  <h1>HealBridge AI<br />Interview Prep Guide</h1>
+  <p>A 4-person group project — your ownership was the <strong>entire ML pipeline and Flask backend</strong>. Here's everything you need to explain your contributions with confidence.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">9</div><div class="stat-label">Models Compared</div></div>
+    <div class="stat"><div class="stat-num">132</div><div class="stat-label">Symptom Features</div></div>
+    <div class="stat"><div class="stat-num">41</div><div class="stat-label">Diseases Predicted</div></div>
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Symptom Categories</div></div>
+  </div>
+</section>
+
+<!-- ── Sticky Nav ─────────────────────────────── -->
+<nav class="nav-bar">
+  <a class="nav-link" href="#overview">Overview</a>
+  <a class="nav-link" href="#architecture">Architecture</a>
+  <a class="nav-link" href="#pipeline">ML Pipeline</a>
+  <a class="nav-link" href="#models">Models</a>
+  <a class="nav-link" href="#features">Features</a>
+  <a class="nav-link" href="#backend">Backend</a>
+  <a class="nav-link" href="#qa-general">General Q&amp;A</a>
+  <a class="nav-link" href="#qa-ml">ML Q&amp;A</a>
+  <a class="nav-link" href="#qa-code">Code Q&amp;A</a>
+  <a class="nav-link" href="#cheatsheet">Cheatsheet</a>
+</nav>
+
+<div class="container">
+
+  <!-- ══ 1. PROJECT OVERVIEW ══════════════════════════════ -->
+  <section class="section" id="overview">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(0,212,180,0.1);">🏥</div>
+      <div>
+        <div class="section-title">Project Overview</div>
+        <div class="section-subtitle">Group project · 4 members · your role: ML &amp; Backend</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="color:var(--accent-teal);margin-bottom:12px;">Elevator Pitch (30 seconds)</h3>
+      <p style="color:var(--text-secondary);font-size:1.02rem;line-height:1.8;">
+        <em>"HealBridge AI is a <strong style="color:var(--text-primary)">symptom-based disease prediction web app</strong> we built as a 4-person team. Users select their symptoms across 7 categorized groups and the system predicts the most likely disease. My role was the <strong style="color:var(--text-primary)">entire ML pipeline and Flask backend</strong> — I handled data ingestion, transformation, multi-model benchmarking across 9 algorithms, best-model selection, and the prediction API that connects the frontend to the model."</em>
+      </p>
+      <div class="highlight-box hl-info" style="margin-top:16px;">
+        <div class="hl-icon">💡</div>
+        <div class="hl-content"><strong>Tip:</strong> Always say "we built" for the overall project, then pivot to "my specific contribution was…" — interviewers respect honesty and it shows teamwork skills.</div>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:rgba(0,212,180,0.4);background:rgba(0,212,180,0.04);">
+      <h4 style="color:var(--accent-teal);margin-bottom:16px;">👥 Team Structure — Know This Cold</h4>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;">
+        <div style="background:var(--bg-card);border:1px solid rgba(0,212,180,0.3);border-radius:10px;padding:16px;">
+          <div style="font-size:20px;margin-bottom:6px;">🤖</div>
+          <div style="font-weight:700;color:var(--accent-teal);font-size:0.88rem;">YOU — ML &amp; Backend</div>
+          <p style="color:var(--text-secondary);font-size:0.8rem;margin-top:6px;">Full ML pipeline (ingestion → transformation → training), Flask API, model serialization, prediction logic, custom exception handling &amp; logging</p>
+        </div>
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:16px;">
+          <div style="font-size:20px;margin-bottom:6px;">🎨</div>
+          <div style="font-weight:700;color:var(--text-secondary);font-size:0.88rem;">Teammate — Frontend</div>
+          <p style="color:var(--text-muted);font-size:0.8rem;margin-top:6px;">HTML templates (index.html, predict.html, about.html), CSS styling, static assets, UI/UX design for symptom selection</p>
+        </div>
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:16px;">
+          <div style="font-size:20px;margin-bottom:6px;">📊</div>
+          <div style="font-weight:700;color:var(--text-secondary);font-size:0.88rem;">Teammates — Data &amp; Research</div>
+          <p style="color:var(--text-muted);font-size:0.8rem;margin-top:6px;">Dataset research, domain knowledge (symptom categorization), EDA in Jupyter notebook, documentation &amp; deployment</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h4 style="color:var(--accent-blue);margin-bottom:12px;">🎯 Problem Statement</h4>
+        <p style="color:var(--text-secondary);font-size:0.9rem;">Many people delay seeking medical help due to lack of preliminary information. HealBridge AI bridges this gap by providing instant, accessible disease predictions based on user-reported symptoms — acting as a first-line screening tool.</p>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--accent-purple);margin-bottom:12px;">💡 Solution Approach</h4>
+        <p style="color:var(--text-secondary);font-size:0.9rem;">Multi-class classification over a 132-feature binary symptom vector. The ML pipeline I built automatically evaluates 9 algorithms and selects the best performer — ensuring reproducibility and rigorous model selection.</p>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--accent-amber);margin-bottom:12px;">🛠 Tech Stack (Your Part)</h4>
+        <ul style="color:var(--text-secondary);font-size:0.88rem;padding-left:16px;margin-top:4px;">
+          <li>Python, Flask (web framework &amp; API)</li>
+          <li>scikit-learn, XGBoost (ML training)</li>
+          <li>NumPy, Pandas (data processing)</li>
+          <li>dill, pickle (model serialization)</li>
+          <li>Render (cloud deployment)</li>
+          <li>Custom ML pipeline with dataclasses</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--accent-green);margin-bottom:12px;">📊 Dataset</h4>
+        <ul style="color:var(--text-secondary);font-size:0.88rem;padding-left:16px;margin-top:4px;">
+          <li>Source: Symptom-Disease CSV dataset</li>
+          <li>Training set: ~4,920 samples (Kaggle-sourced)</li>
+          <li>Test set: Separate <code>Testing.csv</code></li>
+          <li>Features: 132 binary symptom columns</li>
+          <li>Target: <code>prognosis</code> — 41 disease classes</li>
+          <li>Handled extra column: <code>Unnamed: 133</code> dropped</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 2. ARCHITECTURE ══════════════════════════════════ -->
+  <section class="section" id="architecture">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(59,130,246,0.1);">🏗️</div>
+      <div>
+        <div class="section-title">System Architecture</div>
+        <div class="section-subtitle">End-to-end data and request flow</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 style="color:var(--text-secondary);font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:20px;">Training Pipeline Flow</h4>
+      <div class="arch-flow">
+        <div class="arch-node">
+          <div class="arch-node-icon">📂</div>
+          <div class="arch-node-label">Data Ingestion</div>
+          <div class="arch-node-sub">Training.csv + Testing.csv</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node">
+          <div class="arch-node-icon">⚙️</div>
+          <div class="arch-node-label">Transformation</div>
+          <div class="arch-node-sub">StandardScaler + OHE</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node">
+          <div class="arch-node-icon">🤖</div>
+          <div class="arch-node-label">Model Trainer</div>
+          <div class="arch-node-sub">9 algorithms evaluated</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node">
+          <div class="arch-node-icon">🏆</div>
+          <div class="arch-node-label">Best Model</div>
+          <div class="arch-node-sub">model_disease.pkl</div>
+        </div>
+      </div>
+
+      <h4 style="color:var(--text-secondary);font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;margin: 28px 0 20px;">Inference / Prediction Flow</h4>
+      <div class="arch-flow">
+        <div class="arch-node">
+          <div class="arch-node-icon">🖥️</div>
+          <div class="arch-node-label">User UI</div>
+          <div class="arch-node-sub">predict.html</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node">
+          <div class="arch-node-icon">🌐</div>
+          <div class="arch-node-label">Flask POST</div>
+          <div class="arch-node-sub">/predict route</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node">
+          <div class="arch-node-icon">🔢</div>
+          <div class="arch-node-label">Binary Vector</div>
+          <div class="arch-node-sub">132-dim input</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node">
+          <div class="arch-node-icon">📈</div>
+          <div class="arch-node-label">Scaled → Predict</div>
+          <div class="arch-node-sub">StandardScaler → model</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node">
+          <div class="arch-node-icon">🩺</div>
+          <div class="arch-node-label">Disease Name</div>
+          <div class="arch-node-sub">encoder.categories_[0]</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 style="color:var(--accent-teal);margin-bottom:16px;">Project Directory Structure</h4>
+      <div class="code-block">
+        <div class="code-label">filesystem</div>
+        <pre>
+HealBridge-AI/
+├── <span class="dec">app.py</span>                 <span class="cm"># Flask application — routes & inference logic</span>
+├── <span class="dec">model_disease.pkl</span>      <span class="cm"># Best trained classification model</span>
+├── <span class="dec">disease_encoder.pkl</span>    <span class="cm"># OneHotEncoder for target labels</span>
+├── <span class="dec">disease_scaler.pkl</span>     <span class="cm"># StandardScaler fitted on training features</span>
+├── <span class="dec">Training.csv</span>           <span class="cm"># ~4920 rows, 133 cols (132 symptoms + prognosis)</span>
+├── <span class="dec">Testing.csv</span>            <span class="cm"># Hold-out test set</span>
+├── <span class="dec">All Symptoms.txt</span>       <span class="cm"># 132 ordered symptom names (model input order)</span>
+├── src/
+│   ├── <span class="fn">exception.py</span>          <span class="cm"># CustomException with traceback details</span>
+│   ├── <span class="fn">logger.py</span>             <span class="cm"># Logging configuration</span>
+│   ├── <span class="fn">utils.py</span>              <span class="cm"># save_object, load_object, evaluate_models</span>
+│   ├── components/
+│   │   ├── <span class="fn">data_ingestion.py</span>  <span class="cm"># Reads CSVs, saves to artifacts/</span>
+│   │   ├── <span class="fn">data_transformation.py</span> <span class="cm"># Builds sklearn Pipeline, scales features</span>
+│   │   └── <span class="fn">model_trainer.py</span>   <span class="cm"># Trains 9 models, selects best by accuracy</span>
+│   └── pipeline/
+│       └── <span class="fn">predict_pipeline.py</span> <span class="cm"># PredictPipeline + CustomData classes</span>
+├── templates/
+│   ├── index.html / predict.html / about.html
+└── artifacts/                  <span class="cm"># Auto-created, holds saved pkl files</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 3. ML PIPELINE ══════════════════════════════════ -->
+  <section class="section" id="pipeline">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(139,92,246,0.1);">🔬</div>
+      <div>
+        <div class="section-title">ML Pipeline Deep Dive</div>
+        <div class="section-subtitle">Data ingestion → transformation → training</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h4 style="color:var(--accent-blue);margin-bottom:14px;">Step 1: Data Ingestion</h4>
+        <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:12px;">Key responsibility: read raw CSVs and save them to the <code>artifacts/</code> directory for reproducibility.</p>
+        <ul class="checklist">
+          <li><span class="check-icon">✦</span>Uses <code>@dataclass</code> for config (train/test/raw paths)</li>
+          <li><span class="check-icon">✦</span>Drops <code>Unnamed: 133</code> — artifact column from CSV export</li>
+          <li><span class="check-icon">✦</span>Preserves original train/test split (Training.csv vs Testing.csv)</li>
+          <li><span class="check-icon">✦</span>Returns file paths for downstream pipeline chaining</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--accent-purple);margin-bottom:14px;">Step 2: Data Transformation</h4>
+        <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:12px;">Builds a <code>ColumnTransformer</code>-based sklearn Pipeline for feature scaling.</p>
+        <ul class="checklist">
+          <li><span class="check-icon">✦</span>Numerical pipeline: <code>SimpleImputer(median)</code> → <code>StandardScaler</code></li>
+          <li><span class="check-icon">✦</span>All 132 symptom columns treated as numerical (binary 0/1)</li>
+          <li><span class="check-icon">✦</span>Target encoded with <code>OneHotEncoder</code> → argmax to get label indices</li>
+          <li><span class="check-icon">✦</span>Saves preprocessor as <code>proprocessor_disease.pkl</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 style="color:var(--accent-amber);margin-bottom:16px;">Step 3: Model Training & Selection</h4>
+      <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:16px;">The <code>ModelTrainer</code> class evaluates all 9 models without hyperparameter tuning (GridSearchCV is commented out for speed), picks the best by test accuracy, and saves it.</p>
+      <div class="code-block">
+        <div class="code-label">model_trainer.py</div>
+        <pre>
+<span class="cm"># Evaluate all models and pick the winner</span>
+model_report = evaluate_models(X_train, y_train, X_test, y_test, models)
+
+best_model_score = <span class="fn">max</span>(<span class="fn">sorted</span>(model_report.<span class="fn">values</span>()))
+best_model_name  = <span class="fn">list</span>(model_report.<span class="fn">keys</span>())[
+    <span class="fn">list</span>(model_report.<span class="fn">values</span>()).<span class="fn">index</span>(best_model_score)
+]
+best_model = models[best_model_name]
+
+<span class="cm"># Save winning model to disk</span>
+<span class="fn">save_object</span>(file_path=..., obj=best_model)
+
+<span class="cm"># Report accuracy and confusion matrix</span>
+predicted = best_model.<span class="fn">predict</span>(X_test)
+accuracy  = accuracy_score(y_test, predicted) * <span class="num">100</span>
+conf_mat  = confusion_matrix(y_test, predicted)</pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 style="color:var(--accent-teal);margin-bottom:16px;">Feature Engineering — Binary Symptom Vector</h4>
+      <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:16px;">The core feature engineering is a simple but elegant binary encoding:</p>
+      <div class="code-block">
+        <div class="code-label">app.py — inference</div>
+        <pre>
+<span class="cm"># Convert user-selected symptoms → 132-dim binary vector</span>
+input_data = [<span class="num">1</span> <span class="kw">if</span> symptom <span class="kw">in</span> selected_symptoms <span class="kw">else</span> <span class="num">0</span> 
+              <span class="kw">for</span> symptom <span class="kw">in</span> all_symptoms]   <span class="cm"># ORDER MATTERS!</span>
+
+input_array  = np.<span class="fn">array</span>(input_data).<span class="fn">reshape</span>(<span class="num">1</span>, <span class="num">-1</span>)
+input_scaled = scaler.<span class="fn">transform</span>(input_array)   <span class="cm"># Use fitted scaler</span>
+
+prediction      = model.<span class="fn">predict</span>(input_scaled)
+predicted_index = <span class="fn">int</span>(prediction[<span class="num">0</span>])
+disease_name    = encoder.categories_[<span class="num">0</span>][predicted_index]</pre>
+      </div>
+      <div class="highlight-box hl-info">
+        <div class="hl-icon">💡</div>
+        <div class="hl-content">
+          <strong>Why order matters:</strong> The <code>All Symptoms.txt</code> file defines the fixed column order expected by the trained model. Symptoms must be encoded in exactly this order, or predictions will be completely wrong.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 4. MODEL COMPARISON ═══════════════════════════════ -->
+  <section class="section" id="models">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(245,158,11,0.1);">🤖</div>
+      <div>
+        <div class="section-title">Model Comparison & Selection</div>
+        <div class="section-subtitle">All 9 algorithms evaluated — know them cold</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="overflow-x:auto;">
+        <table class="model-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Type</th>
+              <th>Why Included</th>
+              <th>Key Hyperparams Tried</th>
+              <th>Expected Perf.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="best-row">
+              <td><strong>Logistic Regression ✅ ACTUAL WINNER</strong></td>
+              <td><span class="tag tag-blue">Linear</span></td>
+              <td>Strong baseline; interpretable coefficients — <em>outperformed all others on this clean dataset</em></td>
+              <td>penalty=l2 (default), C, solver</td>
+              <td><strong style="color:var(--accent-teal)">Highest ✓</strong></td>
+            </tr>
+            <tr>
+              <td><strong>SVC (RBF kernel)</strong></td>
+              <td><span class="tag tag-purple">Kernel</span></td>
+              <td>Works well with high-dimensional binary data</td>
+              <td>C, gamma</td>
+              <td>High</td>
+            </tr>
+            <tr>
+              <td><strong>Gaussian Naive Bayes</strong></td>
+              <td><span class="tag tag-teal">Probabilistic</span></td>
+              <td>Fast, works well with symptom co-occurrence</td>
+              <td>None (no-param)</td>
+              <td>High</td>
+            </tr>
+            <tr>
+              <td><strong>KNN</strong></td>
+              <td><span class="tag tag-pink">Instance-based</span></td>
+              <td>Non-parametric; good on structured data</td>
+              <td>k, distance metric</td>
+              <td>Moderate</td>
+            </tr>
+            <tr>
+              <td><strong>Decision Tree</strong></td>
+              <td><span class="tag tag-amber">Tree</span></td>
+              <td>Interpretable rules; important baseline</td>
+              <td>criterion, max_depth</td>
+              <td>High</td>
+            </tr>
+            <tr>
+              <td><strong>Random Forest</strong></td>
+              <td><span class="tag tag-green">Ensemble</span></td>
+              <td>Reduces overfitting via bagging; robust to noise</td>
+              <td>n_estimators, max_depth</td>
+              <td>Very High</td>
+            </tr>
+            <tr>
+              <td><strong>AdaBoost</strong></td>
+              <td><span class="tag tag-amber">Boosting</span></td>
+              <td>Sequential weak learner correction</td>
+              <td>n_estimators, lr, algorithm</td>
+              <td>High</td>
+            </tr>
+            <tr>
+              <td><strong>Gradient Boosting</strong></td>
+              <td><span class="tag tag-amber">Boosting</span></td>
+              <td>Powerful, handles complex patterns</td>
+              <td>n_estimators, lr, subsample</td>
+              <td>Very High</td>
+            </tr>
+            <tr>
+              <td><strong>XGBoost</strong></td>
+              <td><span class="tag tag-pink">Boosting</span></td>
+              <td>Regularized boosting; state-of-the-art</td>
+              <td>n_estimators, lr, max_depth, colsample</td>
+              <td>Very High</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="highlight-box hl-tip" style="margin-top:20px;">
+        <div class="hl-icon">✅</div>
+        <div class="hl-content">
+          <strong>Actual winner confirmed: Logistic Regression</strong> — inspecting <code>model_disease.pkl</code> reveals <code>LogisticRegression(penalty='l2')</code> was saved as the best model. This makes sense: the symptom-disease dataset is <strong>clean, deterministic, and linearly separable</strong> — each disease maps to a unique, non-overlapping symptom pattern. LR finds this decision boundary perfectly with far fewer parameters than ensemble methods, and runs faster too. Be ready to explain <em>why</em> a "simple" model won over XGBoost.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 5. FEATURE CATEGORIES ════════════════════════════ -->
+  <section class="section" id="features">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(16,185,129,0.1);">📋</div>
+      <div>
+        <div class="section-title">Feature Engineering & Symptom Categories</div>
+        <div class="section-subtitle">132 features across 7 medical domains</div>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span>🤒</span><strong style="color:var(--accent-teal);">General Issues (16)</strong>
+        </div>
+        <p style="color:var(--text-secondary);font-size:0.83rem;">fatigue, headache, high_fever, mild_fever, sweating, dehydration, lethargy, malaise, fast_heart_rate, weight_gain, weight_loss, restlessness, cramps, chills, shivering, sunken_eyes</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span>🦠</span><strong style="color:var(--accent-blue);">Skin Appearance (17)</strong>
+        </div>
+        <p style="color:var(--text-secondary);font-size:0.83rem;">itching, skin_rash, nodal_skin_eruptions, pus_filled_pimples, blackheads, scurring, skin_peeling, silver_like_dusting, small_dents_in_nails, inflammatory_nails, blister, red_sore_around_nose, yellow_crust_ooze, puffy_face_and_eyes, brittle_nails, swollen_extremeties, yellowish_skin</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span>🫁</span><strong style="color:var(--accent-purple);">Respiratory Issues (16)</strong>
+        </div>
+        <p style="color:var(--text-secondary);font-size:0.83rem;">continuous_sneezing, cough, breathlessness, phlegm, throat_irritation, redness_of_eyes, sinus_pressure, runny_nose, congestion, chest_pain, rusty_sputum, blood_in_sputum, watering_from_eyes, loss_of_smell, pain_behind_the_eyes, yellowing_of_eyes</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span>🫃</span><strong style="color:var(--accent-amber);">Digestive Issues (14)</strong>
+        </div>
+        <p style="color:var(--text-secondary);font-size:0.83rem;">vomiting, stomach_pain, indigestion, nausea, loss_of_appetite, diarrhoea, constipation, abdominal_pain, yellow_urine, dark_urine, acidity, passage_of_gases, pain_during_bowel_movements, bloody_stool</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span>🧠</span><strong style="color:var(--accent-green);">Neuro-Muscular (16)</strong>
+        </div>
+        <p style="color:var(--text-secondary);font-size:0.83rem;">dizziness, loss_of_balance, unsteadiness, stiff_neck, visual_disturbances, muscle_wasting, muscle_weakness, joint_pain, back_pain, neck_pain, swollen_legs, swollen_blood_vessels, muscle_pain, painful_walking, pain_in_anal_region, weakness_in_limbs</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span>🫀</span><strong style="color:var(--accent-pink);">Hormonal & Reproductive (11)</strong>
+        </div>
+        <p style="color:var(--text-secondary);font-size:0.83rem;">burning_micturition, irregular_sugar_level, polyuria, bladder_discomfort, abnormal_menstruation, cold_hands_and_feets, enlarged_thyroid, increased_appetite, excessive_hunger, obesity, irritation_in_anus</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span>💚</span><strong style="color:var(--accent-teal);">Mental & Heart (7)</strong>
+        </div>
+        <p style="color:var(--text-secondary);font-size:0.83rem;">anxiety, mood_swings, depression, irritability, palpitations, prominent_veins_on_calf, swelled_lymph_nodes</p>
+      </div>
+    </div>
+
+    <div class="highlight-box hl-warn" style="margin-top:8px;">
+      <div class="hl-icon">⚠️</div>
+      <div class="hl-content">
+        <strong>Interview gotcha:</strong> The user-facing categories exist purely for UX — grouping 132 symptoms into logical sections. The model treats all 132 as equal numerical features. The categorization has zero impact on predictions.
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 6. BACKEND DETAILS ════════════════════════════════ -->
+  <section class="section" id="backend">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(236,72,153,0.1);">🌐</div>
+      <div>
+        <div class="section-title">Flask Backend Architecture</div>
+        <div class="section-subtitle">Routes, model loading, and inference logic</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h4 style="color:var(--accent-teal);margin-bottom:14px;">Routes</h4>
+        <ul class="checklist">
+          <li><span class="check-icon">→</span><code>GET /</code> — renders <code>index.html</code> (landing page)</li>
+          <li><span class="check-icon">→</span><code>GET /predict</code> — renders symptom selection form</li>
+          <li><span class="check-icon">→</span><code>POST /predict</code> — processes form, runs inference, returns result</li>
+          <li><span class="check-icon">→</span><code>GET /about</code> — renders about page</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--accent-blue);margin-bottom:14px;">Startup — Model Loading</h4>
+        <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:12px;">All 3 artifacts are loaded once at startup (global scope) — not per-request. This is critical for performance.</p>
+        <ul class="checklist">
+          <li><span class="check-icon">✦</span><code>model_disease.pkl</code> — the classifier</li>
+          <li><span class="check-icon">✦</span><code>disease_encoder.pkl</code> — OneHotEncoder for label decoding</li>
+          <li><span class="check-icon">✦</span><code>disease_scaler.pkl</code> — StandardScaler for feature scaling</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 style="color:var(--accent-purple);margin-bottom:14px;">POST /predict — Inference Logic</h4>
+      <div class="code-block">
+        <div class="code-label">app.py</div>
+        <pre>
+<span class="dec">@app.route</span>(<span class="str">"/predict"</span>, methods=[<span class="str">"GET"</span>, <span class="str">"POST"</span>])
+<span class="kw">def</span> <span class="fn">predict</span>():
+    <span class="kw">if</span> request.method == <span class="str">"POST"</span>:
+        form_data = request.form
+        selected_symptoms = []
+
+        <span class="cm"># 1. Collect checked checkboxes from form</span>
+        <span class="kw">for</span> category <span class="kw">in</span> categorized_symptoms.<span class="fn">values</span>():
+            <span class="kw">for</span> symptom <span class="kw">in</span> category:
+                <span class="kw">if</span> form_data.<span class="fn">get</span>(symptom) == <span class="str">'on'</span>:
+                    selected_symptoms.<span class="fn">append</span>(symptom)
+
+        <span class="cm"># 2. Validation: minimum 3 symptoms</span>
+        <span class="kw">if</span> <span class="fn">len</span>(selected_symptoms) < <span class="num">3</span>:
+            <span class="kw">return</span> <span class="fn">render_template</span>(<span class="str">"predict.html"</span>, error=<span class="str">"Select at least 3 symptoms"</span>)
+
+        <span class="cm"># 3. Build 132-dim binary feature vector</span>
+        input_data = [<span class="num">1</span> <span class="kw">if</span> s <span class="kw">in</span> selected_symptoms <span class="kw">else</span> <span class="num">0</span> <span class="kw">for</span> s <span class="kw">in</span> all_symptoms]
+        input_array = np.<span class="fn">array</span>(input_data).<span class="fn">reshape</span>(<span class="num">1</span>, <span class="num">-1</span>)
+
+        <span class="cm"># 4. Scale → Predict → Decode</span>
+        input_scaled    = scaler.<span class="fn">transform</span>(input_array)
+        prediction      = model.<span class="fn">predict</span>(input_scaled)
+        predicted_index = <span class="fn">int</span>(prediction[<span class="num">0</span>])
+        disease_name    = encoder.categories_[<span class="num">0</span>][predicted_index]
+
+        <span class="kw">return</span> <span class="fn">render_template</span>(<span class="str">"predict.html"</span>, prediction=disease_name)</pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 style="color:var(--accent-amber);margin-bottom:14px;">Custom Exception Handling</h4>
+      <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:12px;">The <code>CustomException</code> class captures the exact file and line number of any error, making debugging in production much faster.</p>
+      <div class="code-block">
+        <div class="code-label">exception.py</div>
+        <pre>
+<span class="kw">def</span> <span class="fn">error_message_detail</span>(error, error_detail:sys):
+    _, _, exc_tb = error_detail.<span class="fn">exc_info</span>()
+    file_name = exc_tb.tb_frame.f_code.co_filename
+    <span class="kw">return</span> <span class="str">f"Error in [{file_name}] line [{exc_tb.tb_lineno}]: {error}"</span>
+
+<span class="kw">class</span> <span class="cls">CustomException</span>(Exception):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, error_message, error_detail:sys):
+        <span class="fn">super().__init__</span>(error_message)
+        self.error_message = <span class="fn">error_message_detail</span>(error_message, error_detail)</pre>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ 7. GENERAL Q&A ════════════════════════════════════ -->
+  <section class="section" id="qa-general">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(0,212,180,0.1);">💬</div>
+      <div>
+        <div class="section-title">General Interview Questions</div>
+        <div class="section-subtitle">Group project framing, your role, motivation, and future scope</div>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <span class="q-num">Q01</span>
+        Tell me about your HealBridge AI project.
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-answer">
+        <p><em>"HealBridge AI was a group project — we were a team of four. The goal was to build a symptom-based disease prediction system that could help users identify potential conditions before seeing a doctor.</em></p>
+        <p><em>My specific role was the <strong>ML pipeline and Flask backend</strong>. I built the complete data pipeline — from ingesting the training and testing CSVs, through feature transformation using sklearn's Pipeline, to benchmarking nine different classification algorithms and automatically selecting the best-performing one. On the backend side, I built the Flask API that connects the frontend to the trained model — handling the prediction logic, feature vector construction, and model serialization."</em></p>
+        <p style="margin-top:10px;color:var(--accent-teal);font-size:0.85rem;">💡 If asked "what did your teammates do?" — "One teammate handled the frontend UI (HTML/CSS templates), and the others worked on dataset research, the Jupyter EDA notebook, and documentation/deployment."</p>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <span class="q-num">Q02</span>
+        What was your specific role in the project?
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-answer">
+        <p>I was responsible for two major areas:</p>
+        <ul>
+          <li><strong>Complete ML Pipeline:</strong> I built the three-stage pipeline — <code>data_ingestion.py</code> reads the CSVs and saves artifacts, <code>data_transformation.py</code> builds the sklearn preprocessing pipeline with StandardScaler and OneHotEncoder, and <code>model_trainer.py</code> benchmarks 9 algorithms and auto-selects the best by test accuracy.</li>
+          <li><strong>Flask Backend + Prediction API:</strong> I wrote <code>app.py</code> — the routes, the inference logic (converting form inputs into a 132-dim binary vector, scaling, predicting, decoding), and the model loading at startup. I also built the custom exception handling and logging system used across the whole codebase.</li>
+          <li><strong>Coordination with frontend teammate:</strong> I defined the API contract — the Flask POST route at <code>/predict</code> accepts form data with checkbox names matching the symptom list. My teammate built the HTML forms around that spec.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <span class="q-num">Q03</span>
+        Why did you choose Flask over Django or FastAPI?
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-answer">
+        <p>When we decided on the tech stack as a team, I proposed Flask for the backend for these reasons:</p>
+        <ul>
+          <li><strong>Simplicity:</strong> The app needs only 4 routes (home, predict GET/POST, about). Flask's minimal footprint is perfect for this scope.</li>
+          <li><strong>Jinja2 templating:</strong> Flask's built-in templating makes it easy to pass prediction results from Python directly to the HTML template — my frontend teammate could just use <code>{{ prediction }}</code> in the template.</li>
+          <li><strong>ML ecosystem fit:</strong> Flask is the de-facto standard for ML model serving — most sklearn deployment guides are Flask-first.</li>
+          <li>If we were building a high-throughput API for multiple clients, I'd suggest FastAPI for its async support and automatic OpenAPI docs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <span class="q-num">Q04</span>
+        How did you collaborate with your teammates, especially the frontend developer?
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-answer">
+        <p>The key interface between my backend and the frontend teammate's work was the Flask route and the Jinja2 templates:</p>
+        <ul>
+          <li><strong>API contract:</strong> I defined that the <code>POST /predict</code> route expects HTML form checkboxes — each symptom is a checkbox with its name matching the symptom string (e.g., <code>name="fatigue"</code>). My teammate built the form UI around that spec.</li>
+          <li><strong>Template variables:</strong> My Flask route passes <code>prediction</code>, <code>error</code>, and <code>categorized_symptoms</code> to the Jinja2 template. My teammate used these to conditionally render the result or error message.</li>
+          <li><strong>Symptom categories:</strong> I defined the 7 symptom category groups in <code>app.py</code> as a Python dict — my teammate iterated over this in the HTML template to render the grouped checkboxes, keeping the UI logic driven by my backend data.</li>
+          <li><strong>No API versioning needed:</strong> Since it's server-side rendered (not a SPA), there's no JSON API layer — Flask renders the HTML directly, which simplified coordination.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <span class="q-num">Q05</span>
+        Why did you use separate Training.csv and Testing.csv instead of a random train-test split?
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-answer">
+        <p>The dataset comes with a predefined train-test split, which I chose to preserve for good reasons:</p>
+        <ul>
+          <li><strong>Reproducibility:</strong> Anyone running the code gets the same evaluation results — important for a team project where multiple people review the model's accuracy.</li>
+          <li><strong>Benchmark integrity:</strong> The Kaggle symptom-disease dataset's test set is designed to be truly held-out. Random splitting risks data leakage if disease instances from the same patient appear in both splits.</li>
+          <li><strong>Data distribution:</strong> The provided splits are stratified to preserve class distribution across all 41 disease categories.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <span class="q-num">Q06</span>
+        What would you improve on the ML/Backend side if you had more time?
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-answer">
+        <p>Focusing on what's in <em>my domain</em> (ML + Backend) — things I'd personally improve:</p>
+        <ul>
+          <li><strong>Top-K predictions with confidence:</strong> Replace single-disease output with top-3 predictions + probability scores using <code>predict_proba()</code>. More useful medically and more transparent to users.</li>
+          <li><strong>Hyperparameter tuning:</strong> The GridSearchCV code is commented out in <code>model_trainer.py</code>. I'd uncomment it and use <strong>RandomizedSearchCV or Optuna</strong> for efficient tuning without exhaustive search.</li>
+          <li><strong>MLflow experiment tracking:</strong> Log all 9 model runs with metrics, params, and artifacts — makes it reproducible and auditable for the team.</li>
+          <li><strong>Docker containerization:</strong> Package the Flask app + model artifacts in a Docker image for consistent deployment across environments.</li>
+          <li><strong>REST API mode:</strong> Refactor <code>app.py</code> to also expose a JSON API endpoint — so future mobile or chatbot clients can query predictions without needing the HTML form.</li>
+          <li><strong>Model versioning:</strong> Store <code>.pkl</code> files in cloud storage (S3/GCS) instead of committing to git — better practice for team projects where the model is retrained iteratively.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 8. ML Q&A ═════════════════════════════════════════ -->
+  <section class="section" id="qa-ml">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(139,92,246,0.1);">🤖</div>
+      <div>
+        <div class="section-title">Machine Learning Q&A</div>
+        <div class="section-subtitle">Algorithm choices, preprocessing, and evaluation</div>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <span class="q-num">Q06</span>
+        Why did you scale binary features with StandardScaler? Isn't that unnecessary?
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-answer">
+        <p>Great question — this is a nuanced point. For tree-based models (Random Forest, Decision Tree, XGBoost), scaling doesn't affect predictions because splits are based on thresholds, not distances. However:</p>
+        <ul>
+          <li><strong>Logistic Regression, SVC, KNN:</strong> These are distance/gradient-sensitive. Without scaling, the optimization can converge slowly or the distance metric becomes skewed.</li>
+          <li><strong>Uniform pipeline:</strong> By scaling everything, the pipeline remains consistent regardless of which model wins. We avoid having to conditionally scale based on the chosen model.</li>
+          <li><strong>Trade-off:</strong> The main cost is a negligible computation overhead. The benefit is a cleaner, more robust pipeline.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <span class="q-num">Q07</span>
+        How does the OneHotEncoder + argmax approach work for the target variable?
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-answer">
+        <p>The target column <code>prognosis</code> contains disease names (strings). The pipeline:</p>
+        <ul>
+          <li><strong>OHE encode:</strong> <code>OneHotEncoder</code> converts each disease string to a binary vector, e.g., "Diabetes" → [0,0,1,0,...] (position 3 out of 41)</li>
+          <li><strong>argmax:</strong> <code>np.argmax(ohe_array, axis=1)</code> converts each one-hot row back to an integer index (0–40). This gives us <code>y_train</code> as integers for multi-class classifiers.</li>
+          <li><strong>Decoding at inference:</strong> After prediction returns an integer index, <code>encoder.categories_[0][predicted_index]</code> maps it back to the disease name string.</li>
+          <li><strong>Why not LabelEncoder?</strong> OneHotEncoder preserves the categorical ordering in a structured way, and we can use the encoder's <code>categories_</code> attribute for clean decoding — no need to store a separate mapping dict.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <span class="q-num">Q08</span>
+        Why did you use accuracy as the sole evaluation metric? What about precision/recall/F1?
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-answer">
+        <p>Accuracy is appropriate here primarily because:</p>
+        <ul>
+          <li><strong>Balanced classes:</strong> The symptom-disease dataset has roughly equal representation across 41 classes. In imbalanced datasets, accuracy is misleading, but here it's a reliable metric.</li>
+          <li><strong>Multi-class context:</strong> With 41 classes, macro/micro F1 would give more insight, and this is a genuine improvement I would make. Adding <code>classification_report(y_test, predicted)</code> is already imported in the code.</li>
+          <li><strong>Medical context consideration:</strong> In a real healthcare setting, I would prioritize recall (sensitivity) to minimize false negatives — it's worse to miss a diagnosis than to have a false alarm.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <span class="q-num">Q09</span>
+        What is cross-validation and why didn't you use it? How would you add it?
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-answer">
+        <p>Cross-validation (CV) splits the training data into k folds, trains on k-1 folds, and validates on the remaining fold — repeated k times. This gives a more robust estimate of generalization performance.</p>
+        <ul>
+          <li><strong>Why not used:</strong> The dataset already has a fixed test set (Testing.csv), so we're using a hold-out evaluation. The GridSearchCV code is commented out to keep training fast during development.</li>
+          <li><strong>How to add:</strong> Uncomment the GridSearchCV block in <code>model_trainer.py</code>. Each model would be tuned via 3-fold CV over the hyperparameter grid defined in <code>params</code>.</li>
+          <li><strong>Trade-off:</strong> With 9 models and large hyperparameter grids, full GridSearchCV can take hours. RandomizedSearchCV would be a practical middle ground.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <span class="q-num">Q10</span>
+        How does Naive Bayes work, and why might it perform well on this dataset?
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-answer">
+        <p><strong>Gaussian Naive Bayes</strong> applies Bayes' theorem with the "naive" assumption that all features are conditionally independent given the class.</p>
+        <p>It works well here because:</p>
+        <ul>
+          <li><strong>Independence assumption fits:</strong> Symptoms like "fatigue" and "cough" are relatively independent — GNB's assumption isn't wildly wrong.</li>
+          <li><strong>High-dimensional binary data:</strong> With 132 binary features, GNB excels due to its simplicity and computational efficiency.</li>
+          <li><strong>Few training examples per class:</strong> GNB works well with smaller datasets because it only estimates mean and variance per feature per class — far fewer parameters than complex models.</li>
+          <li><strong>P(disease | symptoms) ∝ P(symptoms | disease) × P(disease):</strong> This exactly matches the medical diagnostic intuition.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <span class="q-num">Q11</span>
+        What's the difference between bagging (Random Forest) and boosting (XGBoost)?
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-answer">
+        <ul>
+          <li><strong>Bagging (Random Forest):</strong> Trains multiple independent trees on random bootstrap samples of data in <em>parallel</em>. Reduces variance. Final prediction = majority vote. Good at avoiding overfitting.</li>
+          <li><strong>Boosting (XGBoost, GBM):</strong> Trains trees <em>sequentially</em>. Each tree corrects the errors of the previous one. Reduces bias. More powerful but prone to overfitting without regularization.</li>
+          <li><strong>On this dataset:</strong> Both perform similarly well because the symptom-disease mapping is fairly clean and deterministic — not noisy enough to need boosting's error correction.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 9. CODE Q&A ═══════════════════════════════════════ -->
+  <section class="section" id="qa-code">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(59,130,246,0.1);">💻</div>
+      <div>
+        <div class="section-title">Code & Implementation Q&A</div>
+        <div class="section-subtitle">Architecture patterns, libraries, and design choices</div>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <span class="q-num">Q12</span>
+        Why did you use <code>dill</code> instead of <code>pickle</code> for saving objects?
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-answer">
+        <p><code>dill</code> is a superset of Python's built-in <code>pickle</code> module. Key differences:</p>
+        <ul>
+          <li><strong>Lambda functions:</strong> dill can serialize lambda functions, closures, and generators — which pickle cannot handle.</li>
+          <li><strong>Custom classes:</strong> dill handles complex sklearn Pipeline objects more robustly, including custom transformers defined as nested classes.</li>
+          <li><strong>In this project:</strong> The <code>save_object</code> / <code>load_object</code> utilities in <code>utils.py</code> use dill for the preprocessor and model. The direct <code>pickle.load</code> in <code>app.py</code> works fine for simple sklearn models and encoders.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <span class="q-num">Q13</span>
+        Explain the <code>@dataclass</code> usage in your pipeline components.
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-answer">
+        <p><code>@dataclass</code> (from Python's <code>dataclasses</code> module) auto-generates <code>__init__</code>, <code>__repr__</code>, and <code>__eq__</code> methods from class-level annotations.</p>
+        <ul>
+          <li><strong>Used for config classes:</strong> <code>DataIngestionConfig</code>, <code>DataTransformationConfig</code>, <code>ModelTrainerConfig</code> are all dataclasses that hold file path defaults.</li>
+          <li><strong>Why not a plain dict:</strong> Dataclass configs are type-safe, IDE-friendly (autocomplete), and can have default values and validation.</li>
+          <li><strong>Example:</strong> <code>DataIngestionConfig.train_data_path = 'artifacts/train.csv'</code> is clean, explicit, and changeable from one place.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <span class="q-num">Q14</span>
+        How does your custom logging work?
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-answer">
+        <p>The <code>logger.py</code> sets up Python's standard <code>logging</code> module to write timestamped logs to a <code>logs/</code> directory.</p>
+        <ul>
+          <li>Log file is named with a timestamp: <code>logs/MM_DD_YYYY_HH_MM_SS.log</code></li>
+          <li>Format: <code>[timestamp] [line_number] [logger_name] [level] — message</code></li>
+          <li><strong>Why custom logging?</strong> print() statements disappear in production. A proper logger with file output lets you audit what happened during training or when a prediction fails.</li>
+          <li>The <code>CustomException</code> integrates with logging to capture the exact file/line of errors in production.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <span class="q-num">Q15</span>
+        Why is there a minimum of 3 symptoms required for prediction?
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-answer">
+        <p>This is a domain-knowledge-driven validation rule:</p>
+        <ul>
+          <li><strong>Model reliability:</strong> With fewer than 3 symptoms, the 132-dim feature vector is almost entirely zeros. The model might still make a prediction, but it would have very low confidence and questionable accuracy.</li>
+          <li><strong>Medical realism:</strong> Most meaningful diagnostic patterns require multiple co-occurring symptoms. Single-symptom predictions would be too ambiguous.</li>
+          <li><strong>UX protection:</strong> Prevents users from accidentally submitting empty forms and getting misleading results.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question" onclick="toggleQA(this)">
+        <span class="q-num">Q16</span>
+        How is the project deployed on Render, and what is the deployment pipeline?
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-answer">
+        <ul>
+          <li><strong>Render:</strong> A cloud platform similar to Heroku. It reads the <code>requirements.txt</code>, installs dependencies, and runs the start command.</li>
+          <li><strong>Start command:</strong> <code>python app.py</code> — Flask runs in production mode on Render's assigned port.</li>
+          <li><strong>Model artifacts:</strong> The pre-trained <code>.pkl</code> files are committed to the repository, so they're available without retraining on deployment.</li>
+          <li><strong>vercel.json:</strong> There's also a Vercel config, suggesting the project was tested on multiple platforms.</li>
+          <li><strong>Improvement:</strong> In production, model files should ideally be fetched from cloud storage (S3, GCS) at startup, not committed to git — but for a portfolio project, committing pkl files is acceptable.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 10. CHEATSHEET ════════════════════════════════════ -->
+  <section class="section" id="cheatsheet">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(16,185,129,0.1);">⚡</div>
+      <div>
+        <div class="section-title">Quick-Fire Cheatsheet</div>
+        <div class="section-subtitle">Key facts to memorize before walking in</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h4 style="color:var(--accent-teal);margin-bottom:18px;">📌 Numbers to Know</h4>
+        <ul class="checklist">
+          <li><span class="check-icon">✦</span><strong>132</strong> symptom features (binary input vector)</li>
+          <li><span class="check-icon">✦</span><strong>41</strong> disease classes (multi-class classification)</li>
+          <li><span class="check-icon">✦</span><strong>9</strong> algorithms benchmarked</li>
+          <li><span class="check-icon">✦</span><strong>7</strong> symptom categories (UX grouping only)</li>
+          <li><span class="check-icon">✦</span><strong>3</strong> minimum symptoms required</li>
+          <li><span class="check-icon">✦</span><strong>3</strong> pkl files loaded at startup</li>
+          <li><span class="check-icon">✦</span><strong>4</strong> Flask routes (/, /predict GET+POST, /about)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--accent-blue);margin-bottom:18px;">🔑 Key Design Decisions</h4>
+        <ul class="checklist">
+          <li><span class="check-icon">✦</span>Binary feature vector (not TF-IDF or embeddings)</li>
+          <li><span class="check-icon">✦</span>StandardScaler applied to binary features (for SVC/LR)</li>
+          <li><span class="check-icon">✦</span>OHE + argmax for target encoding</li>
+          <li><span class="check-icon">✦</span>Models loaded at startup, not per-request</li>
+          <li><span class="check-icon">✦</span>All Symptoms.txt defines fixed feature order</li>
+          <li><span class="check-icon">✦</span>dill for complex objects, pickle for simple</li>
+          <li><span class="check-icon">✦</span>GridSearchCV disabled for speed (commented out)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 style="color:var(--accent-purple);margin-bottom:18px;">🎯 Likely Weaknesses (Know Your Defenses)</h4>
+      <div class="card-grid" style="gap:14px;">
+        <div style="background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.2);border-radius:10px;padding:16px;">
+          <div style="color:var(--accent-amber);font-weight:600;font-size:0.85rem;margin-bottom:8px;">⚠️ No GridSearchCV</div>
+          <p style="color:var(--text-secondary);font-size:0.83rem;"><strong>Defense:</strong> "It's commented out for development speed. For production, I'd use RandomizedSearchCV or Optuna for efficient hyperparameter optimization."</p>
+        </div>
+        <div style="background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.2);border-radius:10px;padding:16px;">
+          <div style="color:var(--accent-amber);font-weight:600;font-size:0.85rem;margin-bottom:8px;">⚠️ No confidence scores</div>
+          <p style="color:var(--text-secondary);font-size:0.83rem;"><strong>Defense:</strong> "I'd add <code>predict_proba()</code> to return top-3 predictions with probabilities for a richer user experience."</p>
+        </div>
+        <div style="background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.2);border-radius:10px;padding:16px;">
+          <div style="color:var(--accent-amber);font-weight:600;font-size:0.85rem;margin-bottom:8px;">⚠️ PKL files in git</div>
+          <p style="color:var(--text-secondary);font-size:0.83rem;"><strong>Defense:</strong> "For a portfolio project this works. In production, models should be stored in S3/GCS and loaded at startup to keep the repo clean."</p>
+        </div>
+        <div style="background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.2);border-radius:10px;padding:16px;">
+          <div style="color:var(--accent-amber);font-weight:600;font-size:0.85rem;margin-bottom:8px;">⚠️ Only accuracy metric</div>
+          <p style="color:var(--text-secondary);font-size:0.83rem;"><strong>Defense:</strong> "The code imports <code>classification_report</code>. I'd add macro-F1 and per-class recall, especially important in a medical context."</p>
+        </div>
+        <div style="background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.2);border-radius:10px;padding:16px;">
+          <div style="color:var(--accent-amber);font-weight:600;font-size:0.85rem;margin-bottom:8px;">⚠️ Dataset is synthetic/clean</div>
+          <p style="color:var(--text-secondary);font-size:0.83rem;"><strong>Defense:</strong> "The Kaggle dataset is structured. A real-world system would need to handle noisy symptom input, user uncertainty, and ICD-coded medical records."</p>
+        </div>
+        <div style="background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.2);border-radius:10px;padding:16px;">
+          <div style="color:var(--accent-amber);font-weight:600;font-size:0.85rem;margin-bottom:8px;">⚠️ No API rate limiting</div>
+          <p style="color:var(--text-secondary);font-size:0.83rem;"><strong>Defense:</strong> "For production, I'd add Flask-Limiter for rate limiting and input sanitization to prevent abuse."</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 style="color:var(--accent-green);margin-bottom:18px;">📊 Topics to be Strong On</h4>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-label">Supervised Learning / Multi-class Classification</span><span class="skill-pct">must know</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:100%;background:linear-gradient(90deg,#00d4b4,#3b82f6)"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-label">sklearn Pipeline & ColumnTransformer</span><span class="skill-pct">must know</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%;background:linear-gradient(90deg,#3b82f6,#8b5cf6)"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-label">Feature Encoding (OHE, StandardScaler)</span><span class="skill-pct">must know</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%;background:linear-gradient(90deg,#8b5cf6,#ec4899)"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-label">Ensemble Methods (RF vs Boosting)</span><span class="skill-pct">strong</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%;background:linear-gradient(90deg,#ec4899,#f59e0b)"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-label">Flask REST API Design</span><span class="skill-pct">strong</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%;background:linear-gradient(90deg,#f59e0b,#10b981)"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-label">Model Serialization (pickle/dill)</span><span class="skill-pct">good</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:75%;background:linear-gradient(90deg,#10b981,#00d4b4)"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-label">Production ML Best Practices (MLflow, CI/CD)</span><span class="skill-pct">talking point</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:60%;background:linear-gradient(90deg,#00d4b4,#3b82f6)"></div></div>
+      </div>
+    </div>
+
+    <div class="highlight-box hl-tip">
+      <div class="hl-icon">🚀</div>
+      <div class="hl-content">
+        <strong>Pro interview tip:</strong> End answers with future improvements. "I would add X because Y" shows you understand the project's limitations AND have the engineering judgment to address them. This turns weaknesses into strengths.
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ── Print Button ── -->
+<button class="print-btn" id="printBtn" onclick="printAll()">
+  🖨️ Print / Save PDF
+</button>
+
+<script>
+  function toggleQA(el) {
+    const item = el.parentElement;
+    const answer = item.querySelector('.qa-answer');
+    const chevron = el.querySelector('.chevron');
+    const isOpen = answer.classList.contains('show');
+    
+    // Close all others
+    document.querySelectorAll('.qa-answer.show').forEach(a => a.classList.remove('show'));
+    document.querySelectorAll('.qa-question.open').forEach(q => q.classList.remove('open'));
+    document.querySelectorAll('.chevron.open').forEach(c => c.classList.remove('open'));
+
+    if (!isOpen) {
+      answer.classList.add('show');
+      el.classList.add('open');
+      chevron.classList.add('open');
+    }
+  }
+
+  // Open all Q&A answers, then print, then restore state
+  function printAll() {
+    // Expand every accordion so all answers appear in PDF
+    document.querySelectorAll('.qa-answer').forEach(a => a.classList.add('show'));
+    document.querySelectorAll('.qa-question').forEach(q => q.classList.add('open'));
+
+    // Small delay so DOM updates before print dialog opens
+    setTimeout(() => {
+      window.print();
+    }, 150);
+  }
+
+  // Animate skill bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-fill').forEach(fill => {
+          fill.style.width = fill.style.width;
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.card').forEach(card => observer.observe(card));
+</script>
+</body>
+</html>
